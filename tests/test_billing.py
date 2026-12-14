@@ -5,3 +5,11 @@ def test_round_up_kg():
     assert round_up_kg(2.3) == 3
     assert round_up_kg(0.2) == 1
     assert round_up_kg(4) == 4
+
+
+from billing import chargeable_weight
+
+
+def test_chargeable_weight():
+    assert chargeable_weight(2, 40, 30, 20) == 5
+    assert chargeable_weight(7.2, 10, 10, 10) == 8
