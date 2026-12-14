@@ -13,3 +13,11 @@ from billing import chargeable_weight
 def test_chargeable_weight():
     assert chargeable_weight(2, 40, 30, 20) == 5
     assert chargeable_weight(7.2, 10, 10, 10) == 8
+
+
+from billing import parse_amount
+
+
+def test_parse_amount():
+    assert parse_amount("Rs 1,250") == 1250
+    assert parse_amount(" 980 ") == 980
