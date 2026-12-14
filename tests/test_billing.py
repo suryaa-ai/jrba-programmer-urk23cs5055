@@ -21,3 +21,12 @@ from billing import parse_amount
 def test_parse_amount():
     assert parse_amount("Rs 1,250") == 1250
     assert parse_amount(" 980 ") == 980
+
+from billing import discount_percent
+
+
+def test_discount_percent():
+    assert discount_percent(4999) == 0
+    assert discount_percent(5000) == 5
+    assert discount_percent(19999) == 5
+    assert discount_percent(20000) == 10
