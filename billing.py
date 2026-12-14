@@ -9,9 +9,8 @@ DISCOUNT_SLABS = [(20000, 10), (5000, 5)]
 
 def round_up_kg(weight_kg):
     """Round a weight UP to the next whole kg. The minimum is 1 kg."""
-    kg = int(weight_kg)
+    kg = math.ceil(weight_kg)
     return max(kg, 1)
-
 
 def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
     """Return the HIGHER of the actual weight and the volumetric weight, rounded up."""
