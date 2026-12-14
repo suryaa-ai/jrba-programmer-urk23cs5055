@@ -30,3 +30,15 @@ def test_discount_percent():
     assert discount_percent(5000) == 5
     assert discount_percent(19999) == 5
     assert discount_percent(20000) == 10
+
+
+from billing import add_line
+
+
+def test_add_line_creates_separate_lists():
+    first = add_line("Parcel VPS1001", 100)
+    second = add_line("Parcel VPS1002", 90)
+
+    assert first == [{"description": "Parcel VPS1001", "amount": 100}]
+    assert second == [{"description": "Parcel VPS1002", "amount": 90}]
+    assert first is not second
