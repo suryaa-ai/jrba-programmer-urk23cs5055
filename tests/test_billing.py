@@ -42,3 +42,37 @@ def test_add_line_creates_separate_lists():
     assert first == [{"description": "Parcel VPS1001", "amount": 100}]
     assert second == [{"description": "Parcel VPS1002", "amount": 90}]
     assert first is not second
+
+from billing import invoice_total
+
+
+def test_invoice_total():
+    assert invoice_total([
+        {"amount": 3000},
+        {"amount": 2500}
+    ]) == {
+        "subtotal": 5500,
+        "discount": 275,
+        "gst": 940,
+        "total": 6165
+    }
+
+
+def test_invoice_total_single_line():
+    assert invoice_total([
+        {"amount": 4000}
+    ]) == {
+        "subtotal": 4000,
+        "discount": 0,
+        "gst": 720,
+        "total": 4720
+    }
+
+
+def test_invoice_total_empty():
+    assert invoice_total([]) == {
+        "subtotal": 0,
+        "discount": 0,
+        "gst": 0,
+        "total": 0
+    }
